@@ -1,0 +1,3 @@
+Spring MVC on loopback → slot state machine → embedded DynamoDB Local with persistent storage. A provider and UTC half-hour form one item. Conditional replacement of the observed version serializes contenders including expiry, FIFO promotion and idempotency receipts. Strong reads after conflicts. No external credential provider or cloud endpoint.
+
+New receipt keys are separate immutable items. A DynamoDB transaction writes the receipt and conditional state change together. Legacy inline receipts still replay. Day reads are consistent per item, without a global snapshot. Keep storage private. Receipt retention is unbounded.
