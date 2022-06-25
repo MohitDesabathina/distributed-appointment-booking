@@ -1,0 +1,55 @@
+package slots;
+
+import java.nio.file.*;
+import java.time.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import static org.junit.jupiter.api.Assertions.*;
+import org.springframework.web.server.ResponseStatusException;
+import tools.jackson.databind.json.JsonMapper;
+
+class BookingTest {
+    static Slot slot(int hour){return new Slot("Avery","2099-01-10T"+hour+":00","UTC","Z");}
+    static Command cmd(Slot slot,String name,String action,String id){return new Command(slot,name,action,id);}
+    static final Instant start=Instant.parse("2030-01-01T00:00:00Z");
+    static final String dir="test-"+UUID.randomUUID();
+    static final AtomicLong seconds=new AtomicLong();
+    static final Clock clock=new Clock(){
+        public ZoneId getZone(){return ZoneOffset.UTC;}
+        public Clock withZone(ZoneId zone){return Clock.fixed(instant(),zone);}
+        public Instant instant(){return start.plusSeconds(seconds.get());}
+    };
+    static software.amazon.dynamodb.services.local.shared.access.AmazonDynamoDBLocal engine;
+    static Store db;
+    @BeforeAll static void open()throws Exception{
+        engine=Main.open(dir);
+        db=new Store(engine.dynamoDbClient(),clock);
+    }
+    @AfterAll static void close(){if(engine!=null)engine.shutdown();}
+    @Test void dst(){
+        String z="America/New_York";
+        assertThrows(ResponseStatusException.class,()->new Slot("Kai","2030-03-10T02:30",z,"-05:00").key());
+        var a=new Slot("Kai","2030-11-03T01:30",z,"-04:00");
+        var b=new Slot("Kai",a.local(),z,"-05:00");
+        assertNotEquals(a.key(),b.key());
+        assertEquals(new Slot("Kai","2030-11-03T05:30","UTC","Z").key(),a.key());
+    }
+    
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+
+    
+
+    
+}
