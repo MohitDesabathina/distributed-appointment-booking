@@ -37,7 +37,14 @@ class BookingTest {
         assertNotEquals(a.key(),b.key());
         assertEquals(new Slot("Kai","2030-11-03T05:30","UTC","Z").key(),a.key());
     }
-    
+    @Test void staleVersion(){
+        var s=slot(10);
+        db.act(cmd(s,"Ana","hold","h"));
+        var old=db.read(s.key());
+        db.act(cmd(s,"Ana","confirm","c"));
+        assertFalse(db.save(s.key(),old.version(),old.release(1)));
+        assertEquals("Ana",db.read(s.key()).owner());
+    }
     
     
     
