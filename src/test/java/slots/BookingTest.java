@@ -45,7 +45,22 @@ class BookingTest {
         assertFalse(db.save(s.key(),old.version(),old.release(1)));
         assertEquals("Ana",db.read(s.key()).owner());
     }
-    
+    @Test void queue(){
+        var s=slot(12);
+        db.act(cmd(s,"Ana","hold","h"));
+        db.act(cmd(s,"Bo","join","b"));
+        db.act(cmd(s,"Cai","join","c"));
+        assertThrows(ResponseStatusException.class,()->db.act(cmd(s,"Bo","confirm","x")));
+        seconds.addAndGet(119);
+        assertEquals("Ana",db.read(s.key()).owner());
+        seconds.incrementAndGet();
+        assertEquals("Bo",db.read(s.key()).owner());
+        assertThrows(ResponseStatusException.class,()->db.act(cmd(s,"Ana","confirm","y")));
+        db.act(cmd(s,"Bo","cancel","z"));
+        assertEquals("Cai",db.read(s.key()).owner());
+        seconds.addAndGet(120);
+        assertNull(db.read(s.key()).owner());
+    }
     
     
     
