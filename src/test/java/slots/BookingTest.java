@@ -61,7 +61,15 @@ class BookingTest {
         seconds.addAndGet(120);
         assertNull(db.read(s.key()).owner());
     }
-    
+    @Test void replay(){
+        var s=slot(13);
+        var h=cmd(s,"Ana","hold","a");
+        var receipt=db.act(h);
+        db.act(cmd(s,"Ana","confirm","ok"));
+        assertEquals(receipt,db.act(h));
+        assertThrows(ResponseStatusException.class,()->db.act(cmd(s,"Ana","cancel","a")));
+        assertEquals(2,db.read(s.key()).version());
+    }
     
     
     
