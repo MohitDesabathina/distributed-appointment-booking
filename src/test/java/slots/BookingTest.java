@@ -70,7 +70,13 @@ class BookingTest {
         assertThrows(ResponseStatusException.class,()->db.act(cmd(s,"Ana","cancel","a")));
         assertEquals(2,db.read(s.key()).version());
     }
-    
+    @Test void taskShape() throws Exception{
+        var t=JsonMapper.builder().build().readTree(Files.readString(Path.of("task.json")));
+        for(var pair:Map.of("/networkMode","awsvpc","/cpu","512","/memory","1024","/requiresCompatibilities/0","FARGATE",
+          "/containerDefinitions/0/portMappings/0/containerPort","8080","/containerDefinitions/0/environment/0/value","8080",
+          "/containerDefinitions/0/essential","true","/containerDefinitions/0/image","example.invalid/booking:1.0").entrySet())
+            assertEquals(pair.getValue(),t.at(pair.getKey()).asString());
+    }
     
     
     
