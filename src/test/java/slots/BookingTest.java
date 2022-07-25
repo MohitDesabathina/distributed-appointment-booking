@@ -77,7 +77,31 @@ class BookingTest {
           "/containerDefinitions/0/essential","true","/containerDefinitions/0/image","example.invalid/booking:1.0").entrySet())
             assertEquals(pair.getValue(),t.at(pair.getKey()).asString());
     }
-    
+    @Test @EnabledIfSystemProperty(named="full",matches="true")
+    void contention()throws Exception{
+        var s=slot(15);
+        var gate=new CountDownLatch(1);
+        var winners=new AtomicInteger();
+        try(var pool=Executors.newFixedThreadPool(16)){
+            var futures=new ArrayList<Future<?>>();
+            for(int i=0;i<48;i++){
+                String name="Guest"+(char)('A'+i/24)+(char)('A'+i%24);
+                futures.add(pool.submit(()->{
+                    gate.await();
+                    try{db.act(cmd(s,name,"hold",name));}
+                    catch(ResponseStatusException e){assertEquals(409,e.getStatusCode().value());return null;}
+                    db.act(cmd(s,name,"confirm",name+"ok"));
+                    winners.incrementAndGet();
+                    return null;
+                }));
+            }
+            gate.countDown();
+            for(var f:futures)f.get(45,TimeUnit.SECONDS);
+        }
+        assertEquals(1,winners.get());
+        assertEquals(2,db.read(s.key()).version());
+        assertEquals(0,db.read(s.key()).until());
+    }
     
     
 
