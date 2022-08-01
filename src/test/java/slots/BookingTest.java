@@ -102,7 +102,23 @@ class BookingTest {
         assertEquals(2,db.read(s.key()).version());
         assertEquals(0,db.read(s.key()).until());
     }
-    
+    @Test @EnabledIfSystemProperty(named="full",matches="true")
+    void hot()throws Exception{
+        var s=slot(16);
+        db.act(cmd(s,"Amal","hold","a"));
+        db.act(cmd(s,"Amal","confirm","b"));
+        var key=s.key();
+        var lines=new ArrayList<String>();
+        lines.add("elapsed_ns");
+        for(int i=-50;i<500;i++){
+            long t=System.nanoTime();
+            var state=db.read(key);
+            long elapsed=System.nanoTime()-t;
+            assertEquals("Amal",state.owner());
+            if(i>=0)lines.add(""+elapsed);
+        }
+        Files.write(Path.of("target/hot.csv"),lines);
+    }
     
 
     
