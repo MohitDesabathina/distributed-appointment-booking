@@ -119,7 +119,21 @@ class BookingTest {
         }
         Files.write(Path.of("target/hot.csv"),lines);
     }
-    
+    @Test void dayAcrossClockChanges() {
+        var spring = db.day(new Day("Kai", "2030-03-10", "America/New_York"));
+        assertEquals(46, spring.size());
+        var s = new Slot("Kai", "2030-11-03T01:30", "America/New_York", "-04:00");
+        db.act(cmd(s, "Ana", "hold", "fold"));
+        var fall = db.day(new Day("Kai", "2030-11-03", "America/New_York"));
+        assertEquals(50, fall.size());
+        assertEquals(s.key(), fall.get(3).slot());
+        assertEquals("Held", fall.get(3).status());
+        assertEquals("Available", fall.get(5).status());
+        assertEquals("Kai@2030-11-03T06:30:00Z", fall.get(5).slot());
+        assertEquals(48, db.day(new Day("Kai", "2030-11-03", "Asia/Kolkata")).size());
+        assertThrows(ResponseStatusException.class, () -> db.day(new Day("Kai","2031-02-29","UTC")));
+        assertThrows(ResponseStatusException.class, () -> db.day(new Day("Bad","2030-02-28","UTC")));
+    }
 
     
 
