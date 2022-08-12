@@ -135,7 +135,18 @@ class BookingTest {
         assertThrows(ResponseStatusException.class, () -> db.day(new Day("Bad","2030-02-28","UTC")));
     }
 
-    
+    @Test void staleScreenCannotCancelRebookedVisit() {
+        var s = slot(17);
+        var request = new Command(s, "Ana", "hold", "a", 0L);
+        var first = db.act(request);
+        db.act(cmd(s, "Ana", "cancel", "b"));
+        db.act(cmd(s, "Ana", "hold", "c"));
+        var stale = new Command(s, "Ana", "cancel", "d", first.version());
+        var error = assertThrows(ResponseStatusException.class, () -> db.act(stale));
+        assertEquals(409, error.getStatusCode().value());
+        assertEquals(first, db.act(request));
+        assertEquals(3, db.read(s.key()).version());
+    }
 
     
 
