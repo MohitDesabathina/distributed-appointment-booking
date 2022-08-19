@@ -148,7 +148,19 @@ class BookingTest {
         assertEquals(3, db.read(s.key()).version());
     }
 
-    
+    @Test void legacyCapacityDoesNotBlockRelease() {
+        var s = slot(18);
+        var receipts = new HashMap<String, Receipt>();
+        for (int i=1; i<=512; i++) receipts.put("r"+i, new Receipt("Ana","hold","accepted",i));
+        var legacy = new State(512, "Ana", 0, List.of("Bo"), receipts);
+        assertTrue(db.save(s.key(), 0, legacy));
+        var cancel = cmd(s, "Ana", "cancel", "cancel");
+        var receipt = db.act(cancel);
+        assertEquals(513, receipt.version());
+        assertEquals("Bo", db.read(s.key()).owner());
+        assertEquals(receipt, db.act(cancel));
+        assertEquals(receipts.get("r1"), db.act(cmd(s, "Ana", "hold", "r1")));
+    }
 
     
 
