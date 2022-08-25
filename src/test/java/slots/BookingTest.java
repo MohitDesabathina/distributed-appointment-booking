@@ -162,7 +162,18 @@ class BookingTest {
         assertEquals(receipts.get("r1"), db.act(cmd(s, "Ana", "hold", "r1")));
     }
 
-    
+    @Test void noPromotionAfterStart() {
+        var store = new Store(engine.dynamoDbClient(), Clock.fixed(start.minusSeconds(10), ZoneOffset.UTC));
+        var s = new Slot("Kai", "2030-01-01T00:00", "UTC", "Z");
+        store.act(cmd(s,"Ana","hold","h"));
+        store.act(cmd(s,"Bo","join","q"));
+        assertEquals(start.getEpochSecond(), store.read(s.key()).until());
+        var past = db.view(s.key());
+        assertEquals("Past", past.status());
+        assertNull(past.owner());
+        assertTrue(past.queue().isEmpty());
+        assertThrows(ResponseStatusException.class, () -> db.act(cmd(s, "Bo", "confirm", "late")));
+    }
 
     
 }
