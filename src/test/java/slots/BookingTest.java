@@ -175,5 +175,19 @@ class BookingTest {
         assertThrows(ResponseStatusException.class, () -> db.act(cmd(s, "Bo", "confirm", "late")));
     }
 
-    
+    @Test @EnabledIfSystemProperty(named="full",matches="true")
+    void concurrentReplayIsOneCommit() throws Exception {
+        var s = slot(19);
+        var c = new Command(s, "Ana", "hold", "same", 0L);
+        try (var pool = Executors.newFixedThreadPool(8)) {
+            var gate = new CountDownLatch(1);
+            var tasks = new ArrayList<Future<Receipt>>();
+            for (int i = 0; i < 16; i++) {
+                tasks.add(pool.submit(() -> { gate.await(); return db.act(c); }));
+            }
+            gate.countDown();
+            for (var task : tasks) assertEquals(1, task.get(30, TimeUnit.SECONDS).version());
+        }
+        assertEquals(1, db.read(s.key()).version());
+    }
 }
