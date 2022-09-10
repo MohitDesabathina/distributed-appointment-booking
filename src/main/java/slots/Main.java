@@ -61,7 +61,8 @@ class Api {
 
     Api(Store store) { this.store = store; }
 
-    
+    @PostMapping(value="/act", headers="X-Lab=local")
+    Receipt act(@RequestBody Command c) { return store.act(c); }
 
     @PostMapping(value="/view", headers="X-Lab=local")
     View view(@RequestBody Slot s) { return store.view(s.key()); }
