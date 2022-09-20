@@ -67,5 +67,6 @@ class Api {
     @PostMapping(value="/view", headers="X-Lab=local")
     View view(@RequestBody Slot s) { return store.view(s.key()); }
 
-    
+    @PostMapping(value="/day", headers="X-Lab=local")
+    List<View> day(@RequestBody Day d) { return store.day(d); }
 }
