@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Appointment desk · Daybook</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="desk.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand">
+    <svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="currentColor"/>
+      <g stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="9" width="20" height="19" rx="3"/><path d="M13 7v4m10-4v4M8 15h20M14 21l3 3 5-6"/>
+      </g>
+    </svg>Daybook
+  </div>
+  <div class="group"><span id="health" role="status">Connecting</span><button id="theme">Dark mode</button></div>
+</div></header>
+<main class="wrap">
+  <div class="row intro">
+    <div><h1>Appointment desk</h1><p>30-minute visits · 2-minute holds · First in line gets the next hold</p></div>
+    <div class="group"><button id="reload">Refresh</button><button id="export" disabled>Export day ↓</button></div>
+  </div>
+  <div id="recovery" class="card row" hidden>
+    <span id="uncertain" role="alert"></span>
+    <button id="retry">Retry same request</button>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div class="layout">
+    <section class="card schedule" aria-label="Daily schedule">
+      <div class="controls">
+        <label>Provider<select id="provider"><option>Avery</option><option>Kai</option></select></label>
+        <div><label for="day">Visit date</label>
+          <div class="dates">
+            <button aria-label="Previous day" id="previous">‹</button>
+            <input type="date" id="day" required value="2032-11-07">
+            <button aria-label="Next day" id="next">›</button>
+          </div>
+        </div>
+        <label>Time zone<select id="zone">
+          <option value="America/New_York">New York</option><option value="Europe/London">London</option>
+          <option value="Asia/Kolkata">Kolkata</option><option>UTC</option>
+        </select></label>
+      </div>
+      <div class="row overview">
+        <h2 id="heading">Day view</h2>
+        <div class="group">
+          <select id="filter" aria-label="Filter appointments">
+            <option value="all">All times</option><option value="Available">Open only</option>
+            <option value="Held">Held</option><option value="Confirmed">Confirmed</option>
+            <option value="guest">My visits &amp; queue</option>
+          </select>
+          <button id="available" disabled>Next open →</button>
+        </div>
+      </div>
+      <div id="summary"></div>
+      <p id="dst" hidden></p>
+      <div id="slots" role="group" aria-label="Appointment start times" aria-describedby="tips"></div>
+      <p id="empty" role="status">Loading times…</p>
+      <p id="tips">Use arrows to browse times and Enter to select. Next open wraps to the start of this day.</p>
+    </section>
+    <aside class="card" aria-label="Visit details">
+      <div class="row"><h2 id="title">Visit details</h2><span id="status">Checking</span></div>
+      <h3 id="date">—</h3>
+      <p id="utc"></p>
+      <dl>
+        <div><dt>Booked for</dt><dd id="owner">—</dd></div>
+        <div><dt>Hold remaining</dt><dd id="remaining">—</dd></div>
+      </dl>
+      <label>Acting as<select id="actor"><option>Ana</option><option>Bo</option><option>Cai</option><option>Dia</option></select></label>
+      <div class="actions">
+        <button id="action" disabled>Hold appointment</button>
+        <button id="cancel" hidden>Cancel visit</button>
+        <button id="calendar" hidden>Save to calendar ↓</button>
+      </div>
+      <output id="notice" role="status"></output>
+      <div class="row wait"><h2>Waitlist</h2><span id="count">0</span></div>
+      <ol id="queue"></ol><p id="noGuests">No guests waiting.</p>
+    </aside>
+  </div>
+  <footer>Local simulation · Synthetic guests only · Exports include guest names</footer>
+</main>
+</body>
+</html>
