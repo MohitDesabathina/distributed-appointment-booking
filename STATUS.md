@@ -1,4 +1,14 @@
-> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+# Development notes
+
+GitHub records December 30, 2026 (UTC) as the creation date of this repository. Earlier commit dates include reconstructed milestones and cannot establish the original development timeline. For example, the [version of STATUS.md recorded on 2022-11-14](https://github.com/MohitDesabathina/distributed-appointment-booking/blob/9db394bdd7a1b59ddaa9558a5acbf9f9f101dd21/STATUS.md) contains a reference to 2026-12-30.
+
+Earlier work logs refer to “Agent 2.” The [documentation change](https://github.com/MohitDesabathina/distributed-appointment-booking/commit/d20b786b1c297a929d180c314d3254f0fcb07fb7) preserves the original wording in its diff. That label does not identify the author of individual code changes.
+
+OpenAI Codex assisted with documentation and CI configuration. See the [workflow](.github/workflows/ci.yml) for the checks it runs and [GitHub Actions](https://github.com/MohitDesabathina/distributed-appointment-booking/actions/workflows/ci.yml) for results by commit. The [benchmark notes](BENCHMARK.md) describe the available measurements.
+
+## Historical log
+
+The entries below retain the original build notes. Pending tasks, local paths and packaging results reflect those runs. Some referenced files are outside this repository. Follow the [README](README.md) for current instructions.
 
 # IMPLEMENTING | New app. Approval row inspected. Next verify core workflow.
 Bootstrap exit 0. Embedded DynamoDB Local telemetry disabled. Verify conditional writes, contention, DST, expiry, ECS shape and replay.

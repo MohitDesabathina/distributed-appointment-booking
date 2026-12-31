@@ -2,7 +2,11 @@
 
 Two clients can request the same appointment at once. Daybook uses a conditional update in DynamoDB Local to select one winner and saves a receipt in the same transaction so a retry can recover the outcome.
 
-[Implementation](src/main/java/slots/Store.java) · [Tests](src/test/java/slots/BookingTest.java) · [Architecture](ARCHITECTURE.md) · [Benchmark](BENCHMARK.md)
+[Implementation](src/main/java/slots/Store.java) · [Tests](src/test/java/slots/BookingTest.java) · [Architecture](ARCHITECTURE.md) · [Benchmark](BENCHMARK.md) · [CI runs](https://github.com/MohitDesabathina/distributed-appointment-booking/actions/workflows/ci.yml)
+
+[Regression test](https://github.com/MohitDesabathina/distributed-appointment-booking/blob/5aa72a371942c6e7e32bcdeb8cd5c3876b56e1fb/src/test/java/slots/BookingTest.java#L64) · Retrying a hold after confirmation returns the original receipt. Reusing that key for a cancellation fails.
+
+> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 Synthetic data for a trusted local workstation. Keep the database and API private. No user authentication.
 
@@ -26,7 +30,3 @@ DynamoDB Local 3.3.2 runs embedded with telemetry disabled and no AWS account. R
 
 ## Calendar queries and provider availability
 POST /api/day with the same X-Lab header and {"date":"2032-11-07","provider":"Avery","zone":"America/New_York"}. Times are ordered by instant. Both repeated hours are shown. Select Next open or filter the schedule. Export day includes guest names. Save to calendar exports the selected confirmed visit. Retry recovers an uncertain command using its original ID within the browser session. Holds end by visit start. Past visits cannot be changed.
-
-## Project history
-
-Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
