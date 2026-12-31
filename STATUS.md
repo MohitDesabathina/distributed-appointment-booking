@@ -1,3 +1,5 @@
+> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+
 # IMPLEMENTING | New app. Approval row inspected. Next verify core workflow.
 Bootstrap exit 0. Embedded DynamoDB Local telemetry disabled. Verify conditional writes, contention, DST, expiry, ECS shape and replay.
 Maven -Dfull=true verify exit 0 22.384s, 7 tests. 48 contenders, one confirmation. OSV 218 JARs 3 flagged. Testing locked online setup.

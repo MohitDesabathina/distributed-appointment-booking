@@ -1,4 +1,9 @@
-# Daybook | Distributed Appointment Booking
+# Daybook · Distributed Appointment Booking
+
+Two clients can request the same appointment at once. Daybook uses a conditional update in DynamoDB Local to select one winner and saves a receipt in the same transaction so a retry can recover the outcome.
+
+[Implementation](src/main/java/slots/Store.java) · [Tests](src/test/java/slots/BookingTest.java) · [Architecture](ARCHITECTURE.md) · [Benchmark](BENCHMARK.md)
+
 Synthetic data for a trusted local workstation. Keep the database and API private. No user authentication.
 
 ## Local workflow
@@ -21,3 +26,7 @@ DynamoDB Local 3.3.2 runs embedded with telemetry disabled and no AWS account. R
 
 ## Calendar queries and provider availability
 POST /api/day with the same X-Lab header and {"date":"2032-11-07","provider":"Avery","zone":"America/New_York"}. Times are ordered by instant. Both repeated hours are shown. Select Next open or filter the schedule. Export day includes guest names. Save to calendar exports the selected confirmed visit. Retry recovers an uncertain command using its original ID within the browser session. Holds end by visit start. Past visits cannot be changed.
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
