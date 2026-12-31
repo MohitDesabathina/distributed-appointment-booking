@@ -14,4 +14,4 @@ full .\verify.bat full exit=0 seconds=18.0434247
 launcher powershell -NoProfile -ExecutionPolicy Bypass -File probe.ps1 -Capture target exit=0 seconds=22.3703404
 Both ZIPs SHA-256 93FF0B0AEF52C6BF52467CF0BAFCE1F231720E010EAD18CC5F4430B30B6B07BF
 Unchanged source manifest SHA-256 17C605B6CF4CD1E00C4E4D8330E5C4FA68BE322412D0113197B02F54ECE43C1E
-2026-12-30 Agent 2 iteration · 12 tests passed. Original ZIP predates calendar update. See ../../reports/agent-2/21.md.
+12 tests passed. The original ZIP predates the calendar update.
