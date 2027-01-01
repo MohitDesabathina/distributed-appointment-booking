@@ -6,6 +6,8 @@ Two clients can request the same appointment at once. Daybook uses a conditional
 
 [Regression test](https://github.com/MohitDesabathina/distributed-appointment-booking/blob/5aa72a371942c6e7e32bcdeb8cd5c3876b56e1fb/src/test/java/slots/BookingTest.java#L64) · Retrying a hold after confirmation returns the original receipt. Reusing that key for a cancellation fails.
 
+The [contention test](src/test/java/slots/BookingTest.java#L81) submits 48 attempts to book one slot through a 16-thread pool. It expects one confirmation and a 409 conflict for each failed hold.
+
 > **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 Synthetic data for a trusted local workstation. Keep the database and API private. No user authentication.
